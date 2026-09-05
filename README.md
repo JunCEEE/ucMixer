@@ -41,11 +41,11 @@ cry = Crystal.from_files(
 
 cry.random_orientation(rng=0)              # uniform random orientation
 cry.redistribute(mode="clustered", n_domains=16, seed=7)
-cry.select_beam_overlap(radius=1000.0)     # Angstrom; a beam narrower than the crystal
+cry.select_beam_overlap(radius=300.0)      # Angstrom; a beam narrower than the crystal
 
 print(cry)
-# Crystal(n_cells=(15, 15, 25), sites=5625, atoms=74081250, size=100.3 x 100.3 x 102.0 nm,
-#         mode='clustered', [ground=0.700, excited=0.300], rotated, 2821/5625 selected)
+# Crystal(n_cells=(15, 15, 25), sites=5625, atoms=26511210, size=100.4 x 100.4 x 102.0 nm,
+#         mode='clustered', [ground=0.700, excited=0.300], rotated, 2013/5625 selected)
 ```
 
 A scattering code usually wants the per-species view rather than the whole
