@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ucMixer"
+version = "0.1.0"
+description = "Mixed unit-cell crystal models for diffraction simulation"
+authors = [{ name = "Juncheng E", email = "juncheng.e@xfel.eu" }]
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "gemmi",
+]
+
+[project.optional-dependencies]
+export = ["ase", "h5py"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ucMixer*"]
