@@ -1,0 +1,70 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: pytest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install with the export extras
+        run: pip install -e '.[export,test]'
+
+      - name: Run the test suite
+        run: pytest tests -q
+
+  core-only:
+    # The package promises that numpy and gemmi alone are enough, and that ase
+    # and h5py are needed only by the export helpers. ucMixer/__init__.py
+    # imports io eagerly, so moving either import to the top of io.py would
+    # break `import ucMixer` for everyone without the extras -- something the
+    # matrix job above, which installs them, could never catch.
+    name: core only (no ase, no h5py)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install without the export extras
+        run: pip install -e '.[test]'
+
+      - name: ase and h5py must be absent
+        # Guards the guard: if a dependency ever pulls them in transitively,
+        # this job would silently stop testing what it exists to test.
+        run: |
+          python - <<'PY'
+          import importlib.util, sys
+          present = [m for m in ("ase", "h5py") if importlib.util.find_spec(m)]
+          sys.exit(f"unexpectedly installed: {present}" if present else 0)
+          PY
+
+      - name: Import the package
+        run: python -c "import ucMixer; print(ucMixer.__version__)"
+
+      - name: Run the test suite
+        # The two export tests carry pytest.importorskip guards and skip here.
+        run: pytest tests -q -rs

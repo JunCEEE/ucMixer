@@ -1,5 +1,7 @@
 # ucMixer
 
+[![tests](https://github.com/JunCEEE/ucMixer/actions/workflows/test.yml/badge.svg)](https://github.com/JunCEEE/ucMixer/actions/workflows/test.yml)
+
 Mixed unit-cell crystal models for diffraction simulation.
 
 A crystal made of two or more species — an excited and a ground state, say —
