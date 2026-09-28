@@ -123,9 +123,10 @@ The **atom positions differ by whole-cell translations**. reborn's
 in a different cell of the lattice; every one of the six symmetry blocks matches
 exactly after an integer shift of (0,0,-1), (0,0,0), (-1,0,-1), (-1,-1,0),
 (-1,-1,-1), (0,-1,0) cells. The infinite crystal is the same either way, and
-only surface molecules of a finite block are affected. `UnitCell.from_file(...,
-wrap="molecule")` shifts each copy so its centroid lands inside the cell if you
-want a definite packing.
+only surface molecules of a finite block are affected. `UnitCell.from_file`
+therefore defaults to `wrap="molecule"`, which shifts each copy so its centroid
+lands inside the cell and gives a definite packing; pass `wrap=None` to keep
+gemmi's raw operator placement.
 
 What the old path could not do: it discarded B-factors. `model_dark_mod.pdb`
 carries 859 distinct B-factors between 1.00 and 60.62 Å²; they now survive to

@@ -82,6 +82,16 @@ def test_wrap_molecule_brings_the_group_into_the_cell(pdb_p212121):
     assert np.all(centroids >= 0.0) and np.all(centroids < 1.0)
 
 
+def test_wrap_molecule_is_the_default(pdb_p212121):
+    default = read_unit_cell(pdb_p212121)
+    explicit = read_unit_cell(pdb_p212121, wrap="molecule")
+    np.testing.assert_allclose(default.positions, explicit.positions)
+    # wrap=None opts out: gemmi's raw output puts some copies outside the cell
+    raw = read_unit_cell(pdb_p212121, wrap=None)
+    centroids = raw.fractional_positions.reshape(4, 4, 3).mean(axis=1)
+    assert np.any(centroids < 0.0) or np.any(centroids >= 1.0)
+
+
 def test_wrap_rejects_unknown_mode(pdb_p1):
     with pytest.raises(ValueError, match="wrap must be"):
         read_unit_cell(pdb_p1, wrap="everything")

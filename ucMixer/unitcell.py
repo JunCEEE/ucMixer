@@ -79,7 +79,7 @@ class UnitCell:
         expand_symmetry: bool = True,
         remove_hydrogens: bool = False,
         altloc: str | None = "first",
-        wrap: str | None = None,
+        wrap: str | None = "molecule",
         name: str | None = None,
     ) -> "UnitCell":
         """Read a PDB or mmCIF file into a :class:`UnitCell`.
@@ -98,12 +98,13 @@ class UnitCell:
             ``"first"`` keeps only the first alternative conformation of each
             atom, which is what a single-conformer simulation wants.  ``None``
             keeps every altloc, and their occupancies then sum to about one.
-        wrap : {None, "molecule", "atom"}
-            ``"molecule"`` shifts each symmetry copy by an integer number of
-            cells so its centroid lands inside the cell, keeping molecules
-            whole -- the equivalent of reborn's ``tight_packing``.  ``"atom"``
-            wraps every atom independently, which splits molecules across the
-            cell boundary.  ``None`` leaves the operator output alone.
+        wrap : {"molecule", "atom", None}
+            ``"molecule"`` (the default) shifts each symmetry copy by an
+            integer number of cells so its centroid lands inside the cell,
+            keeping molecules whole -- the equivalent of reborn's
+            ``tight_packing``.  ``"atom"`` wraps every atom independently,
+            which splits molecules across the cell boundary.  ``None`` leaves
+            the operator output alone.
         name : str, optional
             Label for the species; defaults to the file stem.
 
@@ -176,11 +177,12 @@ class UnitCell:
 
     # ------------------------------------------------------------- symmetry
 
-    def expand_symmetry(self, wrap: str | None = None) -> "UnitCell":
+    def expand_symmetry(self, wrap: str | None = "molecule") -> "UnitCell":
         """Return a copy with all spacegroup operators applied.
 
         Every symmetry image repeats the parent atom's element, B-factor and
         occupancy, so a mixed-B structure stays mixed after expansion.
+        ``wrap`` is as in :meth:`from_file`.
         """
         import gemmi
 
