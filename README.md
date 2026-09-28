@@ -65,6 +65,14 @@ for name, group in cry.groups().items():
 `elements`, `b_factors`, `occupancies`, `species`) — fine for a small block,
 expensive for a big one. `cry.n_atoms` tells you how large it will be.
 
+## Tutorials
+
+The [`tutorials/`](tutorials/) folder holds notebooks for each part of the
+package: a quickstart, the distribution modes, orientation and beam overlap,
+the inputs a scattering code needs, and export. They run on two small toy
+structures that ship with the repo, and CI re-runs them on every push. See
+[tutorials/README.md](tutorials/README.md).
+
 ## Distribution modes
 
 `Crystal.redistribute(mode=..., seed=..., **kwargs)` re-rolls which species sits

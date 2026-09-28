@@ -18,6 +18,7 @@ dependencies = [
 [project.optional-dependencies]
 export = ["ase", "h5py"]
 test = ["pytest"]
+tutorials = ["matplotlib", "jupyter"]
 
 [tool.setuptools.packages.find]
 where = ["."]

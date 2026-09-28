@@ -68,3 +68,23 @@ jobs:
       - name: Run the test suite
         # The two export tests carry pytest.importorskip guards and skip here.
         run: pytest tests -q -rs
+
+  tutorials:
+    # Executes every notebook in tutorials/ top to bottom, so a change to the
+    # package that breaks a tutorial fails here instead of on a reader's
+    # machine. Needs the export extras for notebook 05.
+    name: tutorial notebooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install with the export and tutorial extras
+        run: pip install -e '.[export,tutorials,test]' nbmake
+
+      - name: Run the notebooks
+        run: pytest --nbmake tutorials/
