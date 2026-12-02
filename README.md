@@ -17,7 +17,7 @@ copy inherits the B-factor of the atom it came from.
 ## Install
 
 ```bash
-pip install -e /gpfs/exfel/data/scratch/juncheng/tr-SFX/software/ucMixer
+pip install -e .
 ```
 
 The core needs only `numpy` and `gemmi`. `ase` and `h5py` are optional and used
